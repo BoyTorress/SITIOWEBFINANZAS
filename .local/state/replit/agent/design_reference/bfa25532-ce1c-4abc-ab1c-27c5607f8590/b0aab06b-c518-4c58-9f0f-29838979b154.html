@@ -1,0 +1,992 @@
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceApp - Brandon & Nadia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/heroicons/2.0.18/heroicons.min.css">
+    <script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                colors: {
+                    'apple-blue': '#007AFF',
+                    'apple-green': '#34C759',
+                    'apple-red': '#FF3B30',
+                    'apple-orange': '#FF9500',
+                    'apple-purple': '#5856D6',
+                    'apple-gray': {
+                        50: '#FAFAFA',
+                        100: '#F2F2F7',
+                        200: '#E5E5EA',
+                        300: '#D1D1D6',
+                        400: '#C7C7CC',
+                        500: '#AEAEB2',
+                        600: '#8E8E93',
+                        700: '#636366',
+                        800: '#48484A',
+                        900: '#2C2C2E',
+                        950: '#1C1C1E'
+                    }
+                },
+                fontFamily: {
+                    'sf': ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'system-ui', 'sans-serif']
+                },
+                animation: {
+                    'fade-in': 'fadeIn 0.2s ease-out',
+                    'slide-up': 'slideUp 0.3s ease-out'
+                }
+            }
+        }
+    };
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .apple-button {
+            background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+            transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .apple-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,122,255,0.3);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .dark .glass-effect {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="h-full font-sf bg-apple-gray-50 dark:bg-black text-apple-gray-900 dark:text-white transition-colors duration-200">
+    
+    <!-- Login Screen -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md animate-fade-in">
+            <!-- Logo/Header -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-apple-blue to-apple-purple mb-4">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-bold text-apple-gray-900 dark:text-white mb-2">FinanceApp</h1>
+                <p class="text-apple-gray-600 dark:text-apple-gray-400">Gestión financiera inteligente</p>
+            </div>
+
+            <!-- Login Form -->
+            <div class="glass-effect rounded-2xl p-6 shadow-xl">
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Usuario</label>
+                        <input type="text" id="username" 
+                               class="w-full px-4 py-3 rounded-xl border border-apple-gray-300 dark:border-apple-gray-700 bg-white dark:bg-apple-gray-900 focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/20 transition-all duration-200"
+                               placeholder="Ingresa tu usuario">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Contraseña</label>
+                        <input type="password" id="password"
+                               class="w-full px-4 py-3 rounded-xl border border-apple-gray-300 dark:border-apple-gray-700 bg-white dark:bg-apple-gray-900 focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/20 transition-all duration-200"
+                               placeholder="Ingresa tu contraseña">
+                    </div>
+                    <button type="submit" 
+                            class="w-full py-3 px-4 bg-apple-blue hover:bg-blue-600 text-white font-semibold rounded-xl apple-button transition-all duration-200">
+                        Iniciar Sesión
+                    </button>
+                </form>
+            </div>
+
+            <!-- Theme Toggle -->
+            <div class="flex justify-center mt-6">
+                <button id="themeToggle" class="p-3 rounded-xl glass-effect transition-all duration-200 hover:scale-105">
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="hidden min-h-screen bg-apple-gray-50 dark:bg-black">
+        <!-- Navigation Bar -->
+        <nav class="glass-effect border-b border-apple-gray-200 dark:border-apple-gray-800 sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-apple-blue to-apple-purple flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2"></path>
+                            </svg>
+                        </div>
+                        <h1 class="text-xl font-bold">FinanceApp</h1>
+                    </div>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:flex space-x-1">
+                        <button class="nav-btn active px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200" data-tab="dashboard">Dashboard</button>
+                        <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200" data-tab="schedule">Horarios</button>
+                        <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200" data-tab="expenses">Gastos</button>
+                        <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200" data-tab="projections">Proyecciones</button>
+                    </div>
+
+                    <div class="flex items-center space-x-3">
+                        <button id="themeToggleMain" class="p-2 rounded-lg glass-effect transition-all duration-200 hover:scale-105">
+                            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                            <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                            </svg>
+                        </button>
+                        <button id="logoutBtn" class="px-4 py-2 text-apple-red hover:bg-apple-red hover:text-white rounded-lg transition-all duration-200">
+                            Salir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation -->
+        <div class="md:hidden glass-effect border-t border-apple-gray-200 dark:border-apple-gray-800 fixed bottom-0 left-0 right-0 z-50">
+            <div class="flex justify-around py-2">
+                <button class="mobile-nav-btn active flex flex-col items-center p-2 text-xs" data-tab="dashboard">
+                    <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2V7z"></path>
+                    </svg>
+                    Dashboard
+                </button>
+                <button class="mobile-nav-btn flex flex-col items-center p-2 text-xs" data-tab="schedule">
+                    <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Horarios
+                </button>
+                <button class="mobile-nav-btn flex flex-col items-center p-2 text-xs" data-tab="expenses">
+                    <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    Gastos
+                </button>
+                <button class="mobile-nav-btn flex flex-col items-center p-2 text-xs" data-tab="projections">
+                    <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Proyecciones
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20 md:pb-6">
+            
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold mb-2">Dashboard Financiero</h2>
+                    <p class="text-apple-gray-600 dark:text-apple-gray-400">Resumen comparativo Brandon vs Nadia</p>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Brandon's Income -->
+                    <div class="glass-effect rounded-2xl p-6 animate-slide-up">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold">Ingresos Brandon</h3>
+                            <div class="w-10 h-10 rounded-xl bg-apple-blue/10 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-apple-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-2xl font-bold text-apple-blue" data-bind="brandon.totalIncome">$987,000</p>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Uber: 98.7 horas</p>
+                            <div class="text-xs text-apple-green">+12% vs mes anterior</div>
+                        </div>
+                    </div>
+
+                    <!-- Nadia's Income -->
+                    <div class="glass-effect rounded-2xl p-6 animate-slide-up" style="animation-delay: 0.1s">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold">Ingresos Nadia</h3>
+                            <div class="w-10 h-10 rounded-xl bg-apple-green/10 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-apple-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-2xl font-bold text-apple-green" data-bind="nadia.totalIncome">$1,240,000</p>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Fijo: $1,040,000 + Clases: $200,000</p>
+                            <div class="text-xs text-apple-green">Estable</div>
+                        </div>
+                    </div>
+
+                    <!-- Total Expenses -->
+                    <div class="glass-effect rounded-2xl p-6 animate-slide-up" style="animation-delay: 0.2s">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold">Gastos Totales</h3>
+                            <div class="w-10 h-10 rounded-xl bg-apple-red/10 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-apple-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-2xl font-bold text-apple-red" data-bind="total.expenses">$1,125,000</p>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Fijos: $755,000 + Variables: $370,000</p>
+                            <div class="text-xs text-apple-orange">-5% vs mes anterior</div>
+                        </div>
+                    </div>
+
+                    <!-- Net Profit -->
+                    <div class="glass-effect rounded-2xl p-6 animate-slide-up" style="animation-delay: 0.3s">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold">Ganancia Neta</h3>
+                            <div class="w-10 h-10 rounded-xl bg-apple-purple/10 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-apple-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-2xl font-bold text-apple-purple" data-bind="total.netProfit">$1,102,000</p>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Margen: 49.5%</p>
+                            <div class="text-xs text-apple-green">+8% vs mes anterior</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Chart -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4">Comparación de Ingresos</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-medium">Brandon (Uber)</span>
+                                    <span class="text-sm text-apple-blue font-semibold">$987,000</span>
+                                </div>
+                                <div class="w-full bg-apple-gray-200 dark:bg-apple-gray-800 rounded-full h-3">
+                                    <div class="bg-gradient-to-r from-apple-blue to-blue-600 h-3 rounded-full" style="width: 79.6%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm font-medium">Nadia (Docencia)</span>
+                                    <span class="text-sm text-apple-green font-semibold">$1,240,000</span>
+                                </div>
+                                <div class="w-full bg-apple-gray-200 dark:bg-apple-gray-800 rounded-full h-3">
+                                    <div class="bg-gradient-to-r from-apple-green to-green-600 h-3 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-4 bg-apple-blue/5 dark:bg-apple-blue/10 rounded-xl">
+                            <p class="text-sm text-apple-blue font-medium">🎯 Objetivo: Brandon necesita 25.3 horas adicionales para igualar a Nadia</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4">Desglose de Gastos</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Arriendo Depto</span>
+                                <span class="text-sm font-semibold">$335,000</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Arriendo Auto</span>
+                                <span class="text-sm font-semibold">$150,000</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Crédito</span>
+                                <span class="text-sm font-semibold">$270,000</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Combustible</span>
+                                <span class="text-sm font-semibold text-apple-orange" data-bind="fuel.totalCost">$87,500</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Servicios Básicos</span>
+                                <span class="text-sm font-semibold">$180,000</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Otros Gastos</span>
+                                <span class="text-sm font-semibold">$102,500</span>
+                            </div>
+                            <div class="border-t border-apple-gray-200 dark:border-apple-gray-700 pt-2 mt-2">
+                                <div class="flex justify-between items-center font-semibold">
+                                    <span>Total</span>
+                                    <span class="text-apple-red">$1,125,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fuel Price Update -->
+                <div class="glass-effect rounded-2xl p-6 mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold">Precio Combustible Actualizado</h3>
+                        <span class="text-xs text-apple-gray-500" data-bind="fuel.lastUpdate">Última actualización: Hace 2 horas</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-apple-orange" data-bind="fuel.pricePerLiter">$1,650/L</p>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Precio actual</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-apple-blue" data-bind="fuel.efficiency">14.5 km/L</p>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Rendimiento</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-apple-green" data-bind="fuel.costPerKm">$113.8/km</p>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Costo por km</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Tab -->
+            <div id="schedule" class="tab-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold mb-2">Sistema de Horarios Inteligente</h2>
+                    <p class="text-apple-gray-600 dark:text-apple-gray-400">Optimización automática para maximizar ingresos respetando universidad</p>
+                </div>
+
+                <!-- Schedule Optimization -->
+                <div class="glass-effect rounded-2xl p-6 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Recomendación Automática</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-4 bg-apple-green/5 dark:bg-apple-green/10 rounded-xl border border-apple-green/20">
+                            <h4 class="font-semibold text-apple-green mb-2">📅 Horarios Óptimos Esta Semana</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li>• Lun-Vie: 05:00-07:00 (10 horas)</li>
+                                <li>• Martes: 10:00-14:30 (4.5 horas)</li>
+                                <li>• Miércoles: 11:45-14:30 (2.75 horas)</li>
+                                <li>• Jueves: 19:30-23:00 (3.5 horas)</li>
+                                <li>• Viernes: 10:00-23:00 (13 horas)</li>
+                                <li>• Sábado: 05:00-23:00 (18 horas)</li>
+                                <li>• Domingo: 05:00-20:00 (15 horas)</li>
+                            </ul>
+                            <div class="mt-3 p-2 bg-apple-green/10 rounded">
+                                <p class="text-sm font-medium text-apple-green">Total recomendado: 66.75 horas = $667,500</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-apple-red/5 dark:bg-apple-red/10 rounded-xl border border-apple-red/20">
+                            <h4 class="font-semibold text-apple-red mb-2">🚫 Horarios Bloqueados</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li>• Lunes: 08:30-16:00 (Universidad)</li>
+                                <li>• Martes: 08:30-10:00, 14:30-17:45</li>
+                                <li>• Miércoles: 08:30-11:45, 14:30-17:45</li>
+                                <li>• Jueves: 14:30-19:30 (Universidad)</li>
+                                <li>• Viernes: 08:30-10:00 (Universidad)</li>
+                                <li>• Todos los días: 23:00-05:00 (Descanso)</li>
+                            </ul>
+                            <div class="mt-3 p-2 bg-apple-red/10 rounded">
+                                <p class="text-sm font-medium text-apple-red">Horas bloqueadas: 35.25 horas/semana</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Schedule Visual -->
+                <div class="glass-effect rounded-2xl p-6 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Visualización Semanal</h3>
+                    <div class="overflow-x-auto">
+                        <div class="min-w-full">
+                            <!-- Time Headers -->
+                            <div class="grid grid-cols-8 gap-1 mb-2">
+                                <div class="text-xs font-medium text-center py-2"></div>
+                                <div class="text-xs font-medium text-center py-2">Lun</div>
+                                <div class="text-xs font-medium text-center py-2">Mar</div>
+                                <div class="text-xs font-medium text-center py-2">Mié</div>
+                                <div class="text-xs font-medium text-center py-2">Jue</div>
+                                <div class="text-xs font-medium text-center py-2">Vie</div>
+                                <div class="text-xs font-medium text-center py-2">Sáb</div>
+                                <div class="text-xs font-medium text-center py-2">Dom</div>
+                            </div>
+                            
+                            <!-- Schedule Grid -->
+                            <div class="space-y-1">
+                                <!-- 05:00-08:00 -->
+                                <div class="grid grid-cols-8 gap-1">
+                                    <div class="text-xs py-1 text-center font-medium">05:00</div>
+                                    <div class="h-8 bg-apple-green/20 rounded border border-apple-green/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-green">Uber</span>
+                                    </div>
+                                    <div class="h-8 bg-apple-green/20 rounded border border-apple-green/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-green">Uber</span>
+                                    </div>
+                                    <div class="h-8 bg-apple-green/20 rounded border border-apple-green/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-green">Uber</span>
+                                    </div>
+                                    <div class="h-8 bg-apple-green/20 rounded border border-apple-green/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-green">Uber</span>
+                                    </div>
+                                    <div class="h-8 bg-apple-green/20 rounded border border-apple-green/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-green">Uber</span>
+                                    </div>
+                                    <div class="h-8 bg-apple-green/20 rounded border border-apple-green/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-green">Uber</span>
+                                    </div>
+                                    <div class="h-8 bg-apple-green/20 rounded border border-apple-green/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-green">Uber</span>
+                                    </div>
+                                </div>
+
+                                <!-- 08:00-12:00 -->
+                                <div class="grid grid-cols-8 gap-1">
+                                    <div class="text-xs py-1 text-center font-medium">08:00</div>
+                                    <div class="h-8 bg-apple-red/20 rounded border border-apple-red/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-red">Uni</span>
+                                    </div>
+                                    <div class="h-8 bg-apple-red/20 rounded border border-apple-red/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-red">Uni</span>
+                                    </div>
+                                    <div class="h-8 bg-apple-red/20 rounded border border-apple-red/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-red">Uni</span>
+                                    </div>
+                                    <div class="h-8 bg-apple-gray-200 dark:bg-apple-gray-700 rounded"></div>
+                                    <div class="h-8 bg-apple-red/20 rounded border border-apple-red/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-red">Uni</span>
+                                    </div>
+                                    <div class="h-8 bg-apple-green/20 rounded border border-apple-green/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-green">Uber</span>
+                                    </div>
+                                    <div class="h-8 bg-apple-green/20 rounded border border-apple-green/40 flex items-center justify-center">
+                                        <span class="text-xs font-medium text-apple-green">Uber</span>
+                                    </div>
+                                </div>
+
+                                <!-- Continue with more time slots... -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4">Registro de Horas</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Fecha</label>
+                                <input type="date" class="w-full px-4 py-2 rounded-xl border border-apple-gray-300 dark:border-apple-gray-700 bg-white dark:bg-apple-gray-900 focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/20">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Hora Inicio</label>
+                                    <input type="time" class="w-full px-4 py-2 rounded-xl border border-apple-gray-300 dark:border-apple-gray-700 bg-white dark:bg-apple-gray-900 focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/20">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Hora Fin</label>
+                                    <input type="time" class="w-full px-4 py-2 rounded-xl border border-apple-gray-300 dark:border-apple-gray-700 bg-white dark:bg-apple-gray-900 focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/20">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-2 px-4 bg-apple-blue hover:bg-blue-600 text-white font-semibold rounded-xl apple-button">
+                                Registrar Horas
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4">Estadísticas Semanales</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Horas Trabajadas</span>
+                                <span class="font-semibold text-apple-blue">52.5 / 66.75</span>
+                            </div>
+                            <div class="w-full bg-apple-gray-200 dark:bg-apple-gray-800 rounded-full h-2">
+                                <div class="bg-apple-blue h-2 rounded-full" style="width: 78.7%"></div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Ingresos Generados</span>
+                                <span class="font-semibold text-apple-green">$525,000</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Eficiencia vs Objetivo</span>
+                                <span class="font-semibold text-apple-orange">78.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expenses Tab -->
+            <div id="expenses" class="tab-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold mb-2">Gestión de Gastos</h2>
+                    <p class="text-apple-gray-600 dark:text-apple-gray-400">Control detallado de gastos fijos y variables</p>
+                </div>
+
+                <!-- Expense Categories -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- Fixed Expenses -->
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-apple-red">Gastos Fijos Mensuales</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center py-3 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-apple-purple/10 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-apple-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium">Arriendo Departamento</span>
+                                </div>
+                                <span class="font-semibold text-apple-red">$335,000</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-apple-blue/10 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-apple-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2h4a1 1 0 011 1v1a1 1 0 01-1 1v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7a1 1 0 01-1-1V5a1 1 0 011-1h4zM9 3v1h6V3H9z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium">Arriendo Auto Semanal</span>
+                                </div>
+                                <span class="font-semibold text-apple-red">$150,000</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-apple-orange/10 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-apple-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium">Crédito</span>
+                                </div>
+                                <span class="font-semibold text-apple-red">$270,000</span>
+                            </div>
+                            <div class="pt-3 border-t border-apple-gray-300 dark:border-apple-gray-600">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold">Total Gastos Fijos</span>
+                                    <span class="font-bold text-apple-red text-lg">$755,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Variable Expenses -->
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-apple-orange">Gastos Variables</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center py-3 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-apple-green/10 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-apple-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium">Luz, Agua, Gas</span>
+                                </div>
+                                <span class="font-semibold text-apple-orange">$85,000</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-apple-purple/10 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-apple-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium">Internet & Teléfono</span>
+                                </div>
+                                <span class="font-semibold text-apple-orange">$45,000</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-apple-red/10 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-apple-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium">Supermercado</span>
+                                </div>
+                                <span class="font-semibold text-apple-orange" data-mock="true">$120,000</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-apple-blue/10 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-apple-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium">Farmacia & Salud</span>
+                                </div>
+                                <span class="font-semibold text-apple-orange" data-mock="true">$35,000</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-apple-green/10 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-apple-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium">Gimnasio</span>
+                                </div>
+                                <span class="font-semibold text-apple-orange" data-mock="true">$25,000</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg bg-apple-orange/10 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-apple-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="font-medium">Combustible</span>
+                                </div>
+                                <span class="font-semibold text-apple-orange" data-bind="fuel.monthlyCost">$87,500</span>
+                            </div>
+                            <div class="pt-3 border-t border-apple-gray-300 dark:border-apple-gray-600">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold">Total Gastos Variables</span>
+                                    <span class="font-bold text-apple-orange text-lg" data-bind="expenses.totalVariable">$397,500</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add New Expense -->
+                <div class="glass-effect rounded-2xl p-6 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Registrar Nuevo Gasto</h3>
+                    <form class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Categoría</label>
+                            <select class="w-full px-4 py-2 rounded-xl border border-apple-gray-300 dark:border-apple-gray-700 bg-white dark:bg-apple-gray-900 focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/20">
+                                <option>Supermercado</option>
+                                <option>Farmacia</option>
+                                <option>Servicios</option>
+                                <option>Combustible</option>
+                                <option>Otros</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Monto</label>
+                            <input type="number" placeholder="$0" class="w-full px-4 py-2 rounded-xl border border-apple-gray-300 dark:border-apple-gray-700 bg-white dark:bg-apple-gray-900 focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/20">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Fecha</label>
+                            <input type="date" class="w-full px-4 py-2 rounded-xl border border-apple-gray-300 dark:border-apple-gray-700 bg-white dark:bg-apple-gray-900 focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/20">
+                        </div>
+                        <div class="flex items-end">
+                            <button type="submit" class="w-full py-2 px-4 bg-apple-green hover:bg-green-600 text-white font-semibold rounded-xl apple-button">
+                                Agregar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Fuel Cost Tracker -->
+                <div class="glass-effect rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold mb-4">Calculadora de Combustible</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Kilómetros Recorridos</label>
+                                <input type="number" placeholder="0" class="w-full px-4 py-2 rounded-xl border border-apple-gray-300 dark:border-apple-gray-700 bg-white dark:bg-apple-gray-900 focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/20">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Precio por Litro</label>
+                                <input type="number" value="1650" class="w-full px-4 py-2 rounded-xl border border-apple-gray-300 dark:border-apple-gray-700 bg-white dark:bg-apple-gray-900 focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/20">
+                            </div>
+                            <button class="w-full py-2 px-4 bg-apple-orange hover:bg-orange-600 text-white font-semibold rounded-xl apple-button">
+                                Calcular Costo
+                            </button>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-apple-blue/5 dark:bg-apple-blue/10 rounded-xl">
+                                <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Rendimiento del vehículo</p>
+                                <p class="text-2xl font-bold text-apple-blue">14.5 km/L</p>
+                            </div>
+                            <div class="p-4 bg-apple-orange/5 dark:bg-apple-orange/10 rounded-xl">
+                                <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Costo estimado</p>
+                                <p class="text-2xl font-bold text-apple-orange" data-bind="fuel.calculatedCost">$0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projections Tab -->
+            <div id="projections" class="tab-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold mb-2">Proyecciones Financieras</h2>
+                    <p class="text-apple-gray-600 dark:text-apple-gray-400">Análisis predictivo y planificación a futuro</p>
+                </div>
+
+                <!-- Goal Achievement -->
+                <div class="glass-effect rounded-2xl p-6 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Meta: Brandon = Nadia</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-apple-blue to-blue-600 flex items-center justify-center mb-3">
+                                <span class="text-2xl font-bold text-white">76%</span>
+                            </div>
+                            <p class="font-semibold mb-1">Progreso Actual</p>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Brandon: $987,000 / Nadia: $1,240,000</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-apple-green to-green-600 flex items-center justify-center mb-3">
+                                <span class="text-xl font-bold text-white">25.3h</span>
+                            </div>
+                            <p class="font-semibold mb-1">Horas Faltantes</p>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Para igualar ingresos mensuales</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-apple-orange to-orange-600 flex items-center justify-center mb-3">
+                                <span class="text-xl font-bold text-white">5.6</span>
+                            </div>
+                            <p class="font-semibold mb-1">Días Laborales</p>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400">Distribuyendo 4.5h/día adicionales</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Projections -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4">Proyección Trimestral</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center py-2 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <span class="text-sm">Enero 2024</span>
+                                <div class="text-right">
+                                    <div class="text-sm font-semibold text-apple-blue">$987,000</div>
+                                    <div class="text-xs text-apple-gray-500">Actual</div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <span class="text-sm">Febrero 2024</span>
+                                <div class="text-right">
+                                    <div class="text-sm font-semibold text-apple-green">$1,240,000</div>
+                                    <div class="text-xs text-apple-gray-500">Proyectado</div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <span class="text-sm">Marzo 2024</span>
+                                <div class="text-right">
+                                    <div class="text-sm font-semibold text-apple-green">$1,285,000</div>
+                                    <div class="text-xs text-apple-gray-500">Proyectado</div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-apple-gray-200 dark:border-apple-gray-700">
+                                <span class="text-sm">Abril 2024</span>
+                                <div class="text-right">
+                                    <div class="text-sm font-semibold text-apple-green">$1,295,000</div>
+                                    <div class="text-xs text-apple-gray-500">Proyectado</div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-apple-gray-300 dark:border-apple-gray-600">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold">Promedio Trimestral</span>
+                                    <span class="font-bold text-apple-green">$1,201,750</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4">Escenarios de Optimización</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-apple-green/5 dark:bg-apple-green/10 rounded-xl border border-apple-green/20">
+                                <h4 class="font-semibold text-apple-green mb-2">📈 Escenario Optimista</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• +15% horas fin de semana</li>
+                                    <li>• Reducir combustible 10%</li>
+                                    <li>• Nadia +2 clases particulares</li>
+                                </ul>
+                                <div class="mt-2 font-semibold text-apple-green">Resultado: +$180,000/mes</div>
+                            </div>
+                            
+                            <div class="p-4 bg-apple-blue/5 dark:bg-apple-blue/10 rounded-xl border border-apple-blue/20">
+                                <h4 class="font-semibold text-apple-blue mb-2">📊 Escenario Realista</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Mantener horario actual</li>
+                                    <li>• +5 horas/semana estratégicas</li>
+                                    <li>• Gastos variables estables</li>
+                                </ul>
+                                <div class="mt-2 font-semibold text-apple-blue">Resultado: +$50,000/mes</div>
+                            </div>
+
+                            <div class="p-4 bg-apple-orange/5 dark:bg-apple-orange/10 rounded-xl border border-apple-orange/20">
+                                <h4 class="font-semibold text-apple-orange mb-2">⚠️ Escenario Conservador</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Priorizar universidad 100%</li>
+                                    <li>• Solo horarios madrugada</li>
+                                    <li>• Reducir gastos variables 15%</li>
+                                </ul>
+                                <div class="mt-2 font-semibold text-apple-orange">Resultado: -$75,000/mes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Investment Recommendations -->
+                <div class="glass-effect rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold mb-4">Recomendaciones de Inversión</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-4 bg-gradient-to-br from-apple-green/10 to-green-100/10 rounded-xl border border-apple-green/20">
+                            <div class="flex items-center space-x-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-apple-green/20 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-apple-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="font-semibold text-apple-green">Fondo de Emergencia</h4>
+                            </div>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400 mb-3">Reservar 3-6 meses de gastos fijos para imprevistos</p>
+                            <div class="text-lg font-bold text-apple-green">$2,265,000 - $4,530,000</div>
+                        </div>
+
+                        <div class="p-4 bg-gradient-to-br from-apple-blue/10 to-blue-100/10 rounded-xl border border-apple-blue/20">
+                            <div class="flex items-center space-x-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-apple-blue/20 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-apple-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="font-semibold text-apple-blue">Ahorro Programado</h4>
+                            </div>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400 mb-3">Destinar 20% excedente mensual a ahorro automático</p>
+                            <div class="text-lg font-bold text-apple-blue">$220,400/mes</div>
+                        </div>
+
+                        <div class="p-4 bg-gradient-to-br from-apple-purple/10 to-purple-100/10 rounded-xl border border-apple-purple/20">
+                            <div class="flex items-center space-x-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-apple-purple/20 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-apple-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="font-semibold text-apple-purple">Inversión a Largo Plazo</h4>
+                            </div>
+                            <p class="text-sm text-apple-gray-600 dark:text-apple-gray-400 mb-3">Inversión en fondos mutuos o acciones para crecimiento</p>
+                            <div class="text-lg font-bold text-apple-purple">7-12% anual</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function() {
+            // Theme Management
+            const themeToggle = document.getElementById('themeToggle');
+            const themeToggleMain = document.getElementById('themeToggleMain');
+            const html = document.documentElement;
+
+            // Check for saved theme or system preference
+            const savedTheme = localStorage.getItem('theme');
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            const currentTheme = savedTheme || systemTheme;
+
+            html.classList.toggle('dark', currentTheme === 'dark');
+
+            function toggleTheme() {
+                const isDark = html.classList.toggle('dark');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            }
+
+            if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+            if (themeToggleMain) themeToggleMain.addEventListener('click', toggleTheme);
+
+            // Login Form Handling
+            const loginForm = document.getElementById('loginForm');
+            const loginScreen = document.getElementById('loginScreen');
+            const mainApp = document.getElementById('mainApp');
+
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const username = document.getElementById('username').value;
+                    const password = document.getElementById('password').value;
+                    
+                    // TODO: Implement secure authentication
+                    if (username === 'brandonandnadia' && password === '26042024') {
+                        loginScreen.classList.add('hidden');
+                        mainApp.classList.remove('hidden');
+                        // TODO: Set session storage, implement security measures
+                    } else {
+                        // TODO: Show error message with Apple-style alert
+                        alert('Credenciales incorrectas');
+                    }
+                });
+            }
+
+            // Navigation Handling
+            const navButtons = document.querySelectorAll('.nav-btn, .mobile-nav-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Update active states
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target tab
+                    tabContents.forEach(content => {
+                        content.classList.toggle('hidden', content.id !== targetTab);
+                    });
+                });
+            });
+
+            // Logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    mainApp.classList.add('hidden');
+                    loginScreen.classList.remove('hidden');
+                    // TODO: Clear session storage, implement secure logout
+                });
+            }
+
+            // Initialize active navigation styles
+            document.addEventListener('DOMContentLoaded', function() {
+                const activeNavBtns = document.querySelectorAll('.nav-btn.active, .mobile-nav-btn.active');
+                activeNavBtns.forEach(btn => {
+                    if (btn.classList.contains('nav-btn')) {
+                        btn.style.backgroundColor = 'var(--apple-blue)';
+                        btn.style.color = 'white';
+                    } else {
+                        btn.style.color = 'var(--apple-blue)';
+                    }
+                });
+            });
+
+            // TODO: Implement business logic for:
+            // - Real-time fuel price updates from Chilean APIs
+            // - Schedule optimization algorithm
+            // - Financial calculations and projections
+            // - Data persistence and synchronization
+            // - Income/expense tracking
+            // - Report generation
+
+        })();
+    </script>
+</body>
+</html>
