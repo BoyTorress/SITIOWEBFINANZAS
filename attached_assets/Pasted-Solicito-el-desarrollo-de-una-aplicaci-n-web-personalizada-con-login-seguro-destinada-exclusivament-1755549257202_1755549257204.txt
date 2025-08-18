@@ -1,0 +1,58 @@
+Solicito el desarrollo de una aplicación web personalizada con login seguro, destinada exclusivamente a dos usuarios (Brandon y Nadia). Ambos deberán ingresar con las mismas credenciales:
+
+Usuario: brandonandnadia
+
+Clave: 26042024
+
+No se permitirá la creación de nuevos usuarios ni la modificación de las credenciales, con el fin de maximizar la seguridad.
+
+La aplicación debe permitir:
+
+Registro y administración de ingresos, gastos fijos y variables, y proyecciones financieras.
+
+Actualización diaria del precio de la bencina, calculando automáticamente el costo en función del rendimiento del vehículo (14,5 km/L).
+
+Que Brandon pueda ingresar sus horas trabajadas como conductor de Uber a $10.000 CLP por hora, considerando un rango disponible entre las 05:00 y las 23:00, pero respetando su horario universitario:
+
+Lunes: 08:30 a 16:00
+
+Martes: 08:30 a 10:00 y 14:30 a 17:45
+
+Miércoles: 08:30 a 11:45 y 14:30 a 17:45
+
+Jueves: 14:30 a 19:30
+
+Viernes: 08:30 a 10:00 + franjas de 05:00 a 07:00
+
+Fines de semana: libre dentro del rango 05:00–23:00
+El sistema debe distribuir las horas de trabajo de forma eficiente y realista, para que Brandon no sacrifique la universidad ni sus estudios.
+
+Que Nadia registre sus ingresos fijos mensuales como profesora de matemáticas (aprox. $1.040.000 CLP) y los eventuales por clases particulares.
+
+Integración de todos los gastos recurrentes, incluyendo:
+
+Arriendo del departamento: $335.000
+
+Arriendo semanal del auto: $150.000
+
+Crédito: $270.000
+
+Servicios básicos (luz, agua, gas, internet, teléfono, supermercado, farmacia, gimnasio).
+
+El sistema debe calcular automáticamente la ganancia neta y mostrar de forma clara si Brandon logra igualar o superar los ingresos de Nadia después de descontar todos los costos.
+
+Diseño
+
+El diseño debe estar concebido con la rigurosidad y excelencia de un doctorado en Apple Developer, siguiendo estrictamente las Human Interface Guidelines y el Apple Style Guide. La interfaz debe ser:
+
+Minimalista, intuitiva, elegante y profesional.
+
+Con opción de tema claro y oscuro.
+
+Con tipografía y íconos consistentes.
+
+Con colores sobrios y modernos.
+
+Completamente adaptable a móviles y escritorio (responsive design).
+
+Fluida y atractiva, transmitiendo modernidad y estilo premium Apple desde el primer uso.
