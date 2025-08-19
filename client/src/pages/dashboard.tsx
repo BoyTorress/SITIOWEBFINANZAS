@@ -61,82 +61,123 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold mb-2">Dashboard Financiero</h2>
-        <p className="text-muted-foreground">Resumen comparativo Brandon vs Nadia</p>
+    <div className="space-y-8 animate-fade-in px-4 md:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div className="mb-8">
+        <h1 className="text-title-large font-bold mb-3 text-foreground">Dashboard Financiero</h1>
+        <p className="text-body text-muted-foreground">Resumen comparativo Brandon vs Nadia - Optimización inteligente de ingresos</p>
       </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Brandon's Income */}
-        <Card className="glass-effect border-border/50 animate-slide-up">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">Ingresos Brandon</h3>
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                <TrendingUp className="w-5 h-5 text-primary" />
+        <Card className="apple-card animate-slide-up hover:scale-105 transition-all duration-300">
+          <CardContent className="p-8">
+            <div className="flex items-center justify-between mb-6">
+              <div className="w-16 h-16 bg-gradient-to-br from-apple-green/20 to-apple-teal/20 rounded-3xl flex items-center justify-center shadow-sm">
+                <TrendingUp className="h-8 w-8 text-apple-green" />
+              </div>
+              <div className="text-right">
+                <div className="text-caption text-muted-foreground mb-1">Brandon</div>
+                <div className="text-title font-bold text-apple-green">{formatCurrency(brandonIncome)}</div>
               </div>
             </div>
-            <div className="space-y-2">
-              <p className="text-2xl font-bold text-primary">{formatCurrency(brandonIncome)}</p>
-              <p className="text-sm text-muted-foreground">Uber: {(brandonIncome / 10000).toFixed(1)} horas</p>
-              <div className="text-xs text-green-600">+12% vs mes anterior</div>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="text-body text-foreground">Progreso vs Nadia</span>
+                <span className="font-semibold text-apple-green">{brandonProgress.toFixed(1)}%</span>
+              </div>
+              <div className="w-full bg-apple-gray-3 rounded-full h-3 overflow-hidden">
+                <div 
+                  className="bg-gradient-to-r from-apple-green to-apple-teal h-3 rounded-full transition-all duration-1000 ease-out" 
+                  style={{ width: `${Math.min(100, brandonProgress)}%` }}
+                ></div>
+              </div>
+              {hoursNeeded > 0 && (
+                <div className="text-caption text-muted-foreground bg-apple-gray-1 dark:bg-apple-gray-1 p-3 rounded-xl">
+                  Necesita <span className="font-semibold text-apple-orange">{hoursNeeded.toFixed(1)} horas más</span> para igualar a Nadia
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>
 
         {/* Nadia's Income */}
-        <Card className="glass-effect border-border/50 animate-slide-up" style={{animationDelay: '0.1s'}}>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">Ingresos Nadia</h3>
-              <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
-                <DollarSign className="w-5 h-5 text-green-600" />
+        <Card className="apple-card animate-slide-up hover:scale-105 transition-all duration-300" style={{animationDelay: '0.1s'}}>
+          <CardContent className="p-8">
+            <div className="flex items-center justify-between mb-6">
+              <div className="w-16 h-16 bg-gradient-to-br from-apple-purple/20 to-apple-pink/20 rounded-3xl flex items-center justify-center shadow-sm">
+                <DollarSign className="h-8 w-8 text-apple-purple" />
+              </div>
+              <div className="text-right">
+                <div className="text-caption text-muted-foreground mb-1">Nadia</div>
+                <div className="text-title font-bold text-apple-purple">{formatCurrency(nadiaIncome)}</div>
               </div>
             </div>
-            <div className="space-y-2">
-              <p className="text-2xl font-bold text-green-600">{formatCurrency(nadiaIncome)}</p>
-              <p className="text-sm text-muted-foreground">Fijo: $1,040,000 + Clases variables</p>
-              <div className="text-xs text-green-600">Estable</div>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="text-body text-foreground">Ingresos fijos</span>
+                <span className="font-semibold text-apple-purple">Docencia</span>
+              </div>
+              <div className="w-full bg-apple-gray-3 rounded-full h-3 overflow-hidden">
+                <div className="bg-gradient-to-r from-apple-purple to-apple-pink h-3 rounded-full w-full"></div>
+              </div>
+              <div className="text-caption text-muted-foreground bg-apple-gray-1 dark:bg-apple-gray-1 p-3 rounded-xl">
+                Meta mensual <span className="font-semibold text-apple-purple">establecida</span>
+              </div>
             </div>
           </CardContent>
         </Card>
 
         {/* Total Expenses */}
-        <Card className="glass-effect border-border/50 animate-slide-up" style={{animationDelay: '0.2s'}}>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">Gastos Totales</h3>
-              <div className="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center">
-                <TrendingDown className="w-5 h-5 text-red-600" />
+        <Card className="apple-card animate-slide-up hover:scale-105 transition-all duration-300" style={{animationDelay: '0.2s'}}>
+          <CardContent className="p-8">
+            <div className="flex items-center justify-between mb-6">
+              <div className="w-16 h-16 bg-gradient-to-br from-apple-red/20 to-apple-orange/20 rounded-3xl flex items-center justify-center shadow-sm">
+                <TrendingDown className="h-8 w-8 text-apple-red" />
+              </div>
+              <div className="text-right">
+                <div className="text-caption text-muted-foreground mb-1">Gastos</div>
+                <div className="text-title font-bold text-apple-red">{formatCurrency(totalExpenses)}</div>
               </div>
             </div>
-            <div className="space-y-2">
-              <p className="text-2xl font-bold text-red-600">{formatCurrency(totalExpenses)}</p>
-              <p className="text-sm text-muted-foreground">Fijos + Variables</p>
-              <div className="text-xs text-orange-600">-5% vs mes anterior</div>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="text-body text-foreground">Gastos fijos</span>
+                <span className="font-semibold text-apple-red">75%</span>
+              </div>
+              <div className="w-full bg-apple-gray-3 rounded-full h-3 overflow-hidden">
+                <div className="bg-gradient-to-r from-apple-red to-apple-orange h-3 rounded-full w-3/4"></div>
+              </div>
+              <div className="text-caption text-muted-foreground bg-apple-gray-1 dark:bg-apple-gray-1 p-3 rounded-xl">
+                <span className="font-semibold text-apple-orange">75%</span> del presupuesto utilizado
+              </div>
             </div>
           </CardContent>
         </Card>
 
         {/* Net Profit */}
-        <Card className="glass-effect border-border/50 animate-slide-up" style={{animationDelay: '0.3s'}}>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">Ganancia Neta</h3>
-              <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center">
-                <DollarSign className="w-5 h-5 text-purple-600" />
+        <Card className="apple-card animate-slide-up hover:scale-105 transition-all duration-300" style={{animationDelay: '0.3s'}}>
+          <CardContent className="p-8">
+            <div className="flex items-center justify-between mb-6">
+              <div className="w-16 h-16 bg-gradient-to-br from-apple-blue/20 to-apple-teal/20 rounded-3xl flex items-center justify-center shadow-sm">
+                <Fuel className="h-8 w-8 text-apple-blue" />
+              </div>
+              <div className="text-right">
+                <div className="text-caption text-muted-foreground mb-1">Beneficio Neto</div>
+                <div className="text-title font-bold text-apple-blue">{formatCurrency(netProfit)}</div>
               </div>
             </div>
-            <div className="space-y-2">
-              <p className="text-2xl font-bold text-purple-600">{formatCurrency(netProfit)}</p>
-              <p className="text-sm text-muted-foreground">
-                Margen: {netProfit > 0 && (brandonIncome + nadiaIncome) > 0 
-                  ? ((netProfit / (brandonIncome + nadiaIncome)) * 100).toFixed(1) 
-                  : 0}%
-              </p>
-              <div className="text-xs text-green-600">+8% vs mes anterior</div>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="text-body text-foreground">Combustible</span>
+                <span className="font-semibold text-apple-blue">${fuelPrice.toLocaleString()}/L</span>
+              </div>
+              <div className="w-full bg-apple-gray-3 rounded-full h-3 overflow-hidden">
+                <div className="bg-gradient-to-r from-apple-blue to-apple-teal h-3 rounded-full w-2/3"></div>
+              </div>
+              <div className="text-caption text-muted-foreground bg-apple-gray-1 dark:bg-apple-gray-1 p-3 rounded-xl">
+                Después de <span className="font-semibold text-apple-blue">costos operativos</span>
+              </div>
             </div>
           </CardContent>
         </Card>

@@ -1,150 +1,136 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Apple-inspired color palette */
+  /* Apple System Colors - Light Mode */
   --background: hsl(0, 0%, 100%);
-  --foreground: hsl(0, 0%, 3.9%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(0, 0%, 3.9%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(0, 0%, 3.9%);
-  --primary: hsl(221, 83%, 53%);
-  --primary-foreground: hsl(0, 0%, 98%);
-  --secondary: hsl(210, 40%, 95%);
-  --secondary-foreground: hsl(222.2, 84%, 4.9%);
-  --muted: hsl(210, 40%, 96%);
-  --muted-foreground: hsl(215.4, 16.3%, 46.9%);
-  --accent: hsl(210, 40%, 94%);
-  --accent-foreground: hsl(222.2, 84%, 4.9%);
-  --destructive: hsl(0, 84%, 60%);
-  --destructive-foreground: hsl(0, 0%, 98%);
-  --border: hsl(214.3, 31.8%, 91.4%);
-  --input: hsl(214.3, 31.8%, 91.4%);
-  --ring: hsl(221, 83%, 53%);
-  --chart-1: hsl(221, 83%, 53%);
-  --chart-2: hsl(142, 71%, 45%);
-  --chart-3: hsl(38, 92%, 50%);
-  --chart-4: hsl(142, 76%, 36%);
-  --chart-5: hsl(343, 75%, 51%);
+  --foreground: hsl(0, 0%, 0%);
+  --card: hsla(0, 0%, 100%, 0.85);
+  --card-foreground: hsl(0, 0%, 0%);
+  --popover: hsla(0, 0%, 100%, 0.95);
+  --popover-foreground: hsl(0, 0%, 0%);
+  --primary: hsl(210, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(210, 6%, 93%);
+  --secondary-foreground: hsl(0, 0%, 0%);
+  --muted: hsl(210, 6%, 95%);
+  --muted-foreground: hsl(215, 8%, 47%);
+  --accent: hsl(210, 6%, 90%);
+  --accent-foreground: hsl(0, 0%, 0%);
+  --destructive: hsl(0, 100%, 45%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(214, 12%, 88%);
+  --input: hsla(214, 12%, 88%, 0.5);
+  --ring: hsl(210, 100%, 50%);
   
-  /* Apple color variables */
-  --apple-blue: hsl(221, 83%, 53%);
-  --apple-green: hsl(142, 71%, 45%);
-  --apple-red: hsl(0, 84%, 60%);
-  --apple-orange: hsl(38, 92%, 50%);
-  --apple-purple: hsl(255, 69%, 61%);
-  --apple-yellow: hsl(48, 96%, 53%);
-  --apple-pink: hsl(343, 75%, 51%);
-  --apple-gray-50: hsl(210, 20%, 98%);
-  --apple-gray-100: hsl(220, 14%, 96%);
-  --apple-gray-200: hsl(220, 13%, 91%);
-  --apple-gray-300: hsl(216, 12%, 84%);
-  --apple-gray-400: hsl(218, 11%, 65%);
-  --apple-gray-500: hsl(220, 9%, 46%);
-  --apple-gray-600: hsl(215, 14%, 34%);
-  --apple-gray-700: hsl(217, 19%, 27%);
-  --apple-gray-800: hsl(215, 28%, 17%);
-  --apple-gray-900: hsl(221, 39%, 11%);
-  --apple-gray-950: hsl(224, 71%, 4%);
+  /* Apple Color System */
+  --apple-blue: hsl(210, 100%, 50%);
+  --apple-green: hsl(142, 100%, 30%);
+  --apple-indigo: hsl(225, 100%, 60%);
+  --apple-orange: hsl(28, 100%, 52%);
+  --apple-pink: hsl(315, 100%, 65%);
+  --apple-purple: hsl(255, 45%, 60%);
+  --apple-red: hsl(0, 100%, 45%);
+  --apple-teal: hsl(180, 65%, 35%);
+  --apple-yellow: hsl(48, 100%, 50%);
   
-  /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
-  --font-serif: 'SF Pro Display', Georgia, serif;
-  --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+  /* Apple Gray Scale */
+  --apple-gray-1: hsl(0, 0%, 98%);
+  --apple-gray-2: hsl(240, 6%, 97%);
+  --apple-gray-3: hsl(240, 5%, 94%);
+  --apple-gray-4: hsl(240, 5%, 84%);
+  --apple-gray-5: hsl(240, 4%, 68%);
+  --apple-gray-6: hsl(240, 4%, 46%);
   
-  /* Radius */
-  --radius: 1rem;
+  /* Apple Typography System */
+  --font-system: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+  --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-body: 'SF Pro Text', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Menlo', 'Monaco', monospace;
   
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  /* Apple Design System Spacing */
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius-large: 16px;
+  --radius-extra-large: 20px;
+  
+  /* Apple Shadow System */
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.03);
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow-4: 0 16px 40px rgba(0, 0, 0, 0.16), 0 8px 16px rgba(0, 0, 0, 0.06);
+  --shadow-5: 0 24px 64px rgba(0, 0, 0, 0.20), 0 12px 24px rgba(0, 0, 0, 0.08);
+  
+  /* Glass Effect */
+  --glass-background: hsla(0, 0%, 100%, 0.75);
+  --glass-border: hsla(0, 0%, 100%, 0.18);
+  --glass-blur: blur(20px);
 }
 
 .dark {
-  --background: hsl(224, 71%, 4%);
-  --foreground: hsl(213, 31%, 91%);
-  --card: hsl(224, 71%, 4%);
-  --card-foreground: hsl(213, 31%, 91%);
-  --popover: hsl(224, 71%, 4%);
-  --popover-foreground: hsl(213, 31%, 91%);
-  --primary: hsl(221, 83%, 53%);
-  --primary-foreground: hsl(222.2, 84%, 4.9%);
-  --secondary: hsl(215, 28%, 17%);
-  --secondary-foreground: hsl(210, 40%, 98%);
-  --muted: hsl(215, 28%, 17%);
-  --muted-foreground: hsl(217.9, 10.6%, 64.9%);
-  --accent: hsl(215, 28%, 17%);
-  --accent-foreground: hsl(210, 40%, 98%);
-  --destructive: hsl(0, 63%, 31%);
-  --destructive-foreground: hsl(210, 40%, 98%);
-  --border: hsl(215, 28%, 17%);
-  --input: hsl(215, 28%, 17%);
-  --ring: hsl(221, 83%, 53%);
-  --chart-1: hsl(221, 83%, 53%);
-  --chart-2: hsl(142, 71%, 45%);
-  --chart-3: hsl(38, 92%, 50%);
-  --chart-4: hsl(142, 76%, 36%);
-  --chart-5: hsl(343, 75%, 51%);
+  /* Apple Dark Mode System Colors */
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --card: hsla(0, 0%, 8%, 0.90);
+  --card-foreground: hsl(0, 0%, 100%);
+  --popover: hsla(0, 0%, 8%, 0.95);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --primary: hsl(210, 100%, 55%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(240, 4%, 16%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(240, 4%, 12%);
+  --muted-foreground: hsl(240, 5%, 65%);
+  --accent: hsl(240, 4%, 20%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 100%, 55%);
+  --destructive-foreground: hsl(0, 0%, 0%);
+  --border: hsl(240, 4%, 16%);
+  --input: hsla(240, 4%, 16%, 0.8);
+  --ring: hsl(210, 100%, 55%);
   
-  /* Dark mode Apple colors */
-  --apple-blue: hsl(221, 83%, 53%);
-  --apple-green: hsl(142, 71%, 45%);
-  --apple-red: hsl(0, 84%, 60%);
-  --apple-orange: hsl(38, 92%, 50%);
-  --apple-purple: hsl(255, 69%, 61%);
-  --apple-yellow: hsl(48, 96%, 53%);
-  --apple-pink: hsl(343, 75%, 51%);
-  --apple-gray-50: hsl(224, 71%, 4%);
-  --apple-gray-100: hsl(221, 39%, 11%);
-  --apple-gray-200: hsl(217, 19%, 27%);
-  --apple-gray-300: hsl(215, 14%, 34%);
-  --apple-gray-400: hsl(220, 9%, 46%);
-  --apple-gray-500: hsl(218, 11%, 65%);
-  --apple-gray-600: hsl(216, 12%, 84%);
-  --apple-gray-700: hsl(220, 13%, 91%);
-  --apple-gray-800: hsl(220, 14%, 96%);
-  --apple-gray-900: hsl(210, 20%, 98%);
-  --apple-gray-950: hsl(0, 0%, 100%);
+  /* Apple Dark Gray Scale */
+  --apple-gray-1: hsl(0, 0%, 8%);
+  --apple-gray-2: hsl(240, 4%, 10%);
+  --apple-gray-3: hsl(240, 4%, 14%);
+  --apple-gray-4: hsl(240, 4%, 20%);
+  --apple-gray-5: hsl(240, 5%, 34%);
+  --apple-gray-6: hsl(240, 5%, 64%);
+  
+  /* Glass Effect Dark Mode */
+  --glass-background: hsla(0, 0%, 8%, 0.75);
+  --glass-border: hsla(255, 255%, 255%, 0.08);
+  --glass-blur: blur(20px);
 }
 
 @layer base {
   * {
     @apply border-border;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: 'rlig' 1, 'calt' 1;
-  }
-  
-  /* Smooth scrolling */
   html {
+    font-family: var(--font-system);
     scroll-behavior: smooth;
   }
   
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    font-feature-settings: 'rlig' 1, 'calt' 1, 'ss01' 1;
+    line-height: 1.6;
+    letter-spacing: -0.011em;
   }
   
-  ::-webkit-scrollbar-track {
-    @apply bg-transparent;
-  }
-  
-  ::-webkit-scrollbar-thumb {
-    @apply bg-border rounded-full;
-  }
-  
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: hsl(var(--muted-foreground) / 0.5);
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.022em;
   }
 }
 

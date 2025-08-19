@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "next-themes";
-import { Sun, Moon, LogOut, Menu, X } from "lucide-react";
+import { Sun, Moon, LogOut, Menu, X, BarChart3, Calendar, CreditCard, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function Navigation() {
@@ -13,10 +13,10 @@ export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navigationItems = [
-    { path: "/", label: "Dashboard", icon: "📊" },
-    { path: "/schedule", label: "Horarios", icon: "⏰" },
-    { path: "/expenses", label: "Gastos", icon: "💳" },
-    { path: "/projections", label: "Proyecciones", icon: "📈" },
+    { path: "/", label: "Dashboard", icon: BarChart3 },
+    { path: "/schedule", label: "Horarios", icon: Calendar },
+    { path: "/expenses", label: "Gastos", icon: CreditCard },
+    { path: "/projections", label: "Proyecciones", icon: TrendingUp },
   ];
 
   const isActive = (path: string) => {
@@ -27,33 +27,41 @@ export default function Navigation() {
   return (
     <>
       {/* Desktop Navigation */}
-      <nav className="glass-effect border-b border-border sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center">
-                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2"></path>
-                </svg>
+      <nav className="apple-card sticky top-0 z-50 border-0 rounded-none backdrop-blur-xl bg-card/80">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex justify-between items-center h-18">
+            <div className="flex items-center space-x-4">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-apple-blue to-apple-purple flex items-center justify-center shadow-lg">
+                <BarChart3 className="w-5 h-5 text-white" />
               </div>
-              <h1 className="text-xl font-bold">FinanceApp</h1>
+              <div>
+                <h1 className="text-title font-bold text-foreground">FinanceApp</h1>
+                <p className="text-caption text-muted-foreground">Brandon & Nadia</p>
+              </div>
             </div>
             
             {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-1">
-              {navigationItems.map((item) => (
-                <Link key={item.path} href={item.path}>
-                  <Button
-                    variant={isActive(item.path) ? "default" : "ghost"}
-                    className={cn(
-                      "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
-                      isActive(item.path) && "bg-primary text-primary-foreground"
-                    )}
-                  >
-                    {item.label}
-                  </Button>
-                </Link>
-              ))}
+            <div className="hidden md:flex items-center space-x-2 bg-apple-gray-1 dark:bg-apple-gray-1 rounded-2xl p-1.5">
+              {navigationItems.map((item) => {
+                const IconComponent = item.icon;
+                return (
+                  <Link key={item.path} href={item.path}>
+                    <Button
+                      variant="ghost"
+                      className={cn(
+                        "px-4 py-2.5 rounded-xl text-body font-medium transition-all duration-300 hover:scale-105",
+                        "flex items-center space-x-2",
+                        isActive(item.path) 
+                          ? "bg-white dark:bg-apple-gray-3 text-foreground shadow-sm" 
+                          : "text-muted-foreground hover:text-foreground hover:bg-white/50 dark:hover:bg-apple-gray-2"
+                      )}
+                    >
+                      <IconComponent className="w-4 h-4" />
+                      <span>{item.label}</span>
+                    </Button>
+                  </Link>
+                );
+              })}
             </div>
 
             <div className="flex items-center space-x-3">
@@ -61,10 +69,10 @@ export default function Navigation() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="glass-effect border-border/50 hover:scale-105 transition-all duration-200"
+                className="w-10 h-10 rounded-2xl bg-apple-gray-2 dark:bg-apple-gray-2 hover:scale-110 transition-all duration-300 border-0"
               >
-                <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                <Sun className="h-4 w-4 rotate-0 scale-100 transition-all duration-300 dark:-rotate-90 dark:scale-0" />
+                <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all duration-300 dark:rotate-0 dark:scale-100" />
                 <span className="sr-only">Toggle theme</span>
               </Button>
               
@@ -72,18 +80,18 @@ export default function Navigation() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="md:hidden"
+                className="md:hidden w-10 h-10 rounded-2xl"
               >
-                {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </Button>
               
               <Button
                 variant="ghost"
                 onClick={logout}
-                className="hidden md:flex px-4 py-2 text-red-600 hover:bg-red-600 hover:text-white rounded-lg transition-all duration-200"
+                className="hidden md:flex px-6 py-2.5 rounded-2xl text-apple-red hover:bg-apple-red hover:text-white transition-all duration-300 hover:scale-105"
               >
                 <LogOut className="h-4 w-4 mr-2" />
-                Salir
+                <span className="text-body font-medium">Salir</span>
               </Button>
             </div>
           </div>
@@ -91,33 +99,39 @@ export default function Navigation() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden glass-effect border-t border-border">
-            <div className="px-4 py-2 space-y-1">
-              {navigationItems.map((item) => (
-                <Link key={item.path} href={item.path}>
-                  <Button
-                    variant={isActive(item.path) ? "default" : "ghost"}
-                    className={cn(
-                      "w-full justify-start px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
-                      isActive(item.path) && "bg-primary text-primary-foreground"
-                    )}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <span className="mr-2">{item.icon}</span>
-                    {item.label}
-                  </Button>
-                </Link>
-              ))}
+          <div className="md:hidden backdrop-blur-xl bg-card/90 border-t border-border/20">
+            <div className="px-6 py-4 space-y-2">
+              {navigationItems.map((item) => {
+                const IconComponent = item.icon;
+                return (
+                  <Link key={item.path} href={item.path}>
+                    <Button
+                      variant="ghost"
+                      className={cn(
+                        "w-full justify-start px-4 py-3 rounded-2xl text-body font-medium transition-all duration-300",
+                        "flex items-center space-x-3",
+                        isActive(item.path) 
+                          ? "bg-primary text-primary-foreground" 
+                          : "hover:bg-apple-gray-2 dark:hover:bg-apple-gray-2"
+                      )}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      <IconComponent className="h-5 w-5" />
+                      <span>{item.label}</span>
+                    </Button>
+                  </Link>
+                );
+              })}
               <Button
                 variant="ghost"
                 onClick={() => {
                   logout();
                   setIsMobileMenuOpen(false);
                 }}
-                className="w-full justify-start px-4 py-2 text-red-600 hover:bg-red-600 hover:text-white rounded-lg transition-all duration-200"
+                className="w-full justify-start px-4 py-3 rounded-2xl text-apple-red hover:bg-apple-red hover:text-white transition-all duration-300 flex items-center space-x-3"
               >
-                <LogOut className="h-4 w-4 mr-2" />
-                Salir
+                <LogOut className="h-5 w-5" />
+                <span>Salir</span>
               </Button>
             </div>
           </div>
@@ -125,22 +139,27 @@ export default function Navigation() {
       </nav>
 
       {/* Mobile Bottom Navigation */}
-      <div className="md:hidden glass-effect border-t border-border fixed bottom-0 left-0 right-0 z-50">
-        <div className="flex justify-around py-2">
-          {navigationItems.map((item) => (
-            <Link key={item.path} href={item.path}>
-              <Button
-                variant="ghost"
-                className={cn(
-                  "flex flex-col items-center p-2 text-xs h-auto",
-                  isActive(item.path) && "text-primary"
-                )}
-              >
-                <span className="text-lg mb-1">{item.icon}</span>
-                {item.label}
-              </Button>
-            </Link>
-          ))}
+      <div className="md:hidden backdrop-blur-xl bg-card/90 border-t border-border/20 fixed bottom-0 left-0 right-0 z-50 pb-safe">
+        <div className="flex justify-around py-2 px-4">
+          {navigationItems.map((item) => {
+            const IconComponent = item.icon;
+            return (
+              <Link key={item.path} href={item.path}>
+                <Button
+                  variant="ghost"
+                  className={cn(
+                    "flex flex-col items-center p-3 h-auto min-w-[4rem] transition-all duration-300",
+                    isActive(item.path) 
+                      ? "text-primary scale-110" 
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <IconComponent className="w-5 h-5 mb-1" />
+                  <span className="text-xs font-medium">{item.label}</span>
+                </Button>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </>
